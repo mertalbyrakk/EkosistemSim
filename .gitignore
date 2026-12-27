@@ -1,0 +1,28 @@
+# Sanal ortam
+.venv/
+venv/
+
+# Python'un ürettikleri
+__pycache__/
+*.pyc
+*.nbi
+*.nbc
+.pytest_cache/
+
+# Editörler
+.vscode/
+.idea/
+
+# Gizli ayarlar
+.env
+.env.*
+
+# Günlükler ve deney çıktıları (deney.py yeniden üretir)
+*.log
+*.jsonl
+sonuclar/
+
+# İşletim sistemi
+Thumbs.db
+desktop.ini
+.DS_Store
