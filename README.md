@@ -4,6 +4,8 @@ Birbirinin aynısı canlılarla başlayan bir adada evrimi canlı izlediğin eko
 
 ![Simülasyondan kısa bir kesit](docs/media/simulasyon.gif)
 
+*Görsellerin hepsi aynı gerçek koşudan: seed 3009, bölge geçişi açık, 60. dakika.*
+
 **Adanın tamamı:** solda orman, sağda çöl, altta çayır.
 
 ![Adanın tamamı](docs/media/ada.png)
@@ -12,7 +14,7 @@ Birbirinin aynısı canlılarla başlayan bir adada evrimi canlı izlediğin eko
 
 ![Canlı inceleme kartı](docs/media/inceleme_karti.png)
 
-**Grafikler:** nüfus ve gen ortalamaları zamanla nasıl değişti.
+**Grafikler:** nüfus ve gen ortalamalarının ilk 60 dakikası. Bu adada otçullar hızlandı ve küçüldü.
 
 <img src="docs/media/grafikler.png" alt="Nüfus ve gen grafikleri" width="440">
 
@@ -61,15 +63,56 @@ Paneldeki düğme ya da **S** tuşu bölgeler arasındaki geçişi açıp kapat�
 
 ## Sonuçlar
 
-SONUCLAR
+**Koşullar:** seed 3001-3010 (10 ada), her ada 2 simülasyon saati, bu depodaki `config.py` ayarları, 1000 otçul ve 100 etçille başlangıç. Her ada bir kez bölge geçişi açık, bir kez kapalı koştu (27 Aralık 2026).
+
+### Hayatta kalma
+
+2 saatin sonunda kaç adada yaşıyorlardı:
+
+| | Geçiş açık | Geçiş kapalı |
+| --- | --- | --- |
+| Adada iki tür de | 10 / 10 | 10 / 10 |
+| Ormanda otçul, etçil | 10, 10 | 10, 10 |
+| Çayırda otçul, etçil | 10, 10 | 9, 9 |
+| Çölde otçul, etçil | 10, 10 | 9, **3** |
+
+Geçiş kapalıyken çöl etçili çoğu adada yok oluyor. Bu, simülasyonun bilinen zayıf yanı.
+
+### Otçulun genleri nasıl değişti
+
+Her otçul 1,00 ile başladı. Tablo, 2 saatin sonunda bölgede en az 5 otçul olan adaların ortalamasıdır:
+
+| | Boyut | Hız | Görme | Metabolizma | Üreme eşiği |
+| --- | --- | --- | --- | --- | --- |
+| Açık: orman | 0,98 | 2,13 | 2,31 | 1,27 | 0,49 |
+| Açık: çöl | 0,99 | 2,13 | 2,24 | 1,31 | 0,49 |
+| Açık: çayır | 1,00 | 2,15 | 2,26 | 1,32 | 0,50 |
+| Kapalı: orman | 0,92 | 2,03 | 2,00 | 0,94 | 0,63 |
+| Kapalı: çöl | 0,83 | 2,55 | 1,44 | 1,15 | 0,67 |
+| Kapalı: çayır | 1,25 | 1,78 | 1,70 | 1,23 | 0,51 |
+
+- **Geçiş açıkken** hız ve görme iki kattan fazlasına çıktı, üreme eşiği yarıya indi. Üç bölgenin ortalaması birbirine çok yakın kaldı.
+- **Geçiş kapalıyken** bölgeler ayrıştı. İki bölgede de otçul kalan 8 adanın 8'inde çöl otçulu çayırdakinden küçüktü. Bunu söyleyen bir kural yok.
+
+### Neyi bilmiyoruz
+
+- Bu koşularda yeni tür doğup doğmadığını kaydetmedik.
+- 2 saatten sonrasını bu ayarlarla ölçmedik.
+- 10 ada küçük bir örnek, küçük farklar şans olabilir.
+
+Aynı adaları açık geçişle yeniden koşturmak için aşağıdaki komutu kullan. Kapalı geçiş için önce `config.py` içinde `BOLGE_GECISI_ACIK = False` yap. Koşu uzun sürer.
+
+```powershell
+.venv\Scripts\python.exe deney.py --cesit bolgeli --ada 10 --dakika 120 --seed 3001
+```
 
 ## Kurulum
 
 Python 3.15 ile, Windows 11'de denendi. Başka sistemlerde denenmedi.
 
 ```powershell
-git clone https://github.com/KULLANICI/ada-evrim-simulasyonu.git
-cd ada-evrim-simulasyonu
+git clone https://github.com/mertalbyrakk/EkosistemSim.git
+cd EkosistemSim
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 .venv\Scripts\python.exe main.py
